@@ -10,6 +10,7 @@ Reference prototype (commit `ffee4af`).
 Persistent storage (JSON) of validated chains.
 In-process peer gossip (no sockets).
 Optional OAM-style payload (outside consensus).
+Rust invariant checker (fixtures).
 
 ## Invariants (recomputed)
 - Radial differential: pic formula (outer √3, inner 1, normalize). Norm must be 1.0000.
@@ -22,6 +23,7 @@ Payload uses `flux_hopf_lib.quaternion.encode_shard` (same codec re-exported by 
 ## Layout
 ```
 src/qpic/   invariants, encode, block, chain, node, peer, claims, config, storage
+crates/qpic-invariants/   radial norm, winding, braiding phase, linking
 tests/      cone, broken shell, winding, linking, shard, forks, JSON load/save, gossip
 ```
 
@@ -29,10 +31,10 @@ tests/      cone, broken shell, winding, linking, shard, forks, JSON load/save, 
 ```bash
 pip install -e .
 python -m pytest -q
+cargo test
 ```
 
 ## Roadmap
-1. Rust invariant checker (pin against `flux_hopf_lib` fixtures).
-2. Claim audit against `qga` spine (no promotion of Models).
+1. Claim audit against `qga` spine (no promotion of Models).
 
 Geometry and arithmetic stay theorems. Dynamics stay models.

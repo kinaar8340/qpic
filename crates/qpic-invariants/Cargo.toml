@@ -1,0 +1,10 @@
+[package]
+name = "qpic-invariants"
+version = "0.1.0"
+edition = "2021"
+description = "Software-fact checker for QPIC radial norm, winding, braiding phase, and linking. Fixtures are pinned to flux_hopf_lib 0.3.1."
+publish = false
+
+[dependencies]
+serde = "1"
+serde_json = "1"
