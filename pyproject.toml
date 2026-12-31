@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qpic"
+version = "0.1.0"
+description = "Quaternionic Persistent Identity Chain reference prototype"
+requires-python = ">=3.10"
+dependencies = [
+    "flux-hopf-lib==0.3.1",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qpic"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/qpic" = "qpic"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
