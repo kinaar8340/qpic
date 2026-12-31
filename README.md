@@ -6,9 +6,10 @@ Primary sources: [`flux_hopf_lib`](https://github.com/qga-lab/flux_hopf_lib) 0.3
 
 ## Status
 Reference prototype (commit `ffee4af`).  
-`python -m pytest -q` — 29 passed.
+`python -m pytest -q` — 32 passed.
 Persistent storage (JSON) of validated chains.
 In-process peer gossip (no sockets).
+Optional OAM-style payload (outside consensus).
 
 ## Invariants (recomputed)
 - Radial differential: pic formula (outer √3, inner 1, normalize). Norm must be 1.0000.
@@ -31,8 +32,7 @@ python -m pytest -q
 ```
 
 ## Roadmap
-1. Optional OAM-style payload path (still outside consensus).
-2. Rust invariant checker (pin against `flux_hopf_lib` fixtures).
-3. Claim audit against `qga` spine (no promotion of Models).
+1. Rust invariant checker (pin against `flux_hopf_lib` fixtures).
+2. Claim audit against `qga` spine (no promotion of Models).
 
 Geometry and arithmetic stay theorems. Dynamics stay models.

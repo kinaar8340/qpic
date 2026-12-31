@@ -20,7 +20,7 @@ from flux_hopf_lib.quaternion import Quaternion
 
 import qpic.config as config
 from qpic.claims import GENESIS_ETA, GENESIS_XI1
-from qpic.encode import encode_payload
+from qpic.encode import encode_payload, encode_payload_oam
 from qpic.invariants import (
     braiding_ok,
     braiding_phase,
@@ -70,20 +70,26 @@ def child_fiber_base(parent_eta: float, parent_xi1: float, ring_size: int) -> tu
     return (float(parent_eta), float(parent_xi1) + config.FIBER_STEP / float(ring_size))
 
 
-def propose(chain: Chain, payload: bytes) -> Block:
+def propose(chain: Chain, payload: bytes, oam_l: int | None = None) -> Block:
     """Build the next layer. Do not append it.
 
     Model: the fiber base is the genesis pair on the genesis block, and
     ``child_fiber_base`` on every later block. Ring size follows
     ``RingConeChain.RING_SIZES`` at the new index. Genesis is index 0 and is
     not proposed; the first proposed block is index 1, size 21.
+
+    When ``oam_l`` is set, shards come from ``encode_payload_oam``. That ramp
+    is outside consensus. ``validate`` does not read it.
     """
     from qpic.chain import RING_SIZES
 
     parent = chain.tip
     index = parent.index + 1
     ring_size = RING_SIZES[index % len(RING_SIZES)]
-    shards = tuple(encode_payload(payload))
+    if oam_l is None:
+        shards = tuple(encode_payload(payload))
+    else:
+        shards = tuple(encode_payload_oam(payload, l=oam_l))
     emb = _shard_rows(shards)
     eta, xi1 = child_fiber_base(parent.eta, parent.xi1, ring_size)
     parent_curve = fiber_curve(parent.eta, parent.xi1, N_POINTS)
