@@ -1,5 +1,7 @@
 **QPIC** — Quaternionic Persistent Identity Chain
 
+![Quaternionic Persistent Identity Chain](qpic_bg1.jpg)
+
 Minimal Python reference prototype. Ledger state is a RingConeChain of ShellCube layers. A layer is accepted only after invariants are recomputed. No signatures, hashing, or networking.
 
 Primary sources: [`flux_hopf_lib`](https://github.com/qga-lab/flux_hopf_lib) 0.3.1, transcribed formulas from [`pic`](https://github.com/kinaar8340/pic)/[`qvpic`](https://github.com/kinaar8340/qvpic), claim discipline from [`qga`](https://github.com/qga-lab/qga).
