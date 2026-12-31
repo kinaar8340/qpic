@@ -23,3 +23,9 @@ Checked against the qga spine: `qga/README.md` (claim table), `qga/notes/spine/s
 | OAM ramp `exp(i l θ)` before `encode_shard` | Model | qga README: OAM tiles are not a step on the theorem spine. `validate` does not read the ramp. |
 
 Checked and left unlabeled, because they are mechanisms rather than claims: JSON storage, in-process gossip, and shard chunking. Flux composition is not implemented.
+
+## Gate
+
+Reference tag: `v0.1.0-ref` at `3d4c8c3`.
+
+Any future Model, including the braiding window, the fiber step, the fork rule, or a new one, must be added to this table before code. Do not promote a Model. Sockets, real OAM, and flux composition stay outside this reference.
