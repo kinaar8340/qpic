@@ -22,6 +22,8 @@ Model
     ``config.FIBER_STEP``. A child steps xi1 by that value over ring size.
     The genesis fiber base below.
     Keeping the genesis winding parameters, and fork choice by longest chain.
+    Linking continuity: after genesis, recomputed linking must equal the
+    parent's stored linking. Genesis linking stays ``None``.
     The payload phase ramp ``exp(i * l * theta)`` in ``encode_payload_oam``.
     It is applied before ``encode_shard`` and is not read by ``validate``.
     Flux composition is not implemented here.

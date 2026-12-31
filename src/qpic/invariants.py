@@ -104,8 +104,9 @@ def geometric_winding(
 def winding_continuous(current: float, prior: float) -> bool:
     """True when both windings match each other and the pic default.
 
-    Software fact of the defaults, not a derivation that physics must use
-    ``350/π``. A different twist rate fails.
+    Software fact: with those defaults the value equals ``wg_from_base(350)``.
+    Model: acceptance keeps that shared value (see ``claims``). This is not a
+    derivation that physics must use ``350/π``. A different twist rate fails.
     """
     if not math.isfinite(current) or not math.isfinite(prior):
         return False

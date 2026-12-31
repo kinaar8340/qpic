@@ -11,6 +11,7 @@ Persistent storage (JSON) of validated chains.
 In-process peer gossip (no sockets).
 Optional OAM-style payload (outside consensus).
 Rust invariant checker (fixtures).
+Claim audit against qga spine.
 
 ## Invariants (recomputed)
 - Radial differential: pic formula (outer √3, inner 1, normalize). Norm must be 1.0000.
@@ -33,8 +34,5 @@ pip install -e .
 python -m pytest -q
 cargo test
 ```
-
-## Roadmap
-1. Claim audit against `qga` spine (no promotion of Models).
 
 Geometry and arithmetic stay theorems. Dynamics stay models.

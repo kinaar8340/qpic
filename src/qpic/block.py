@@ -115,7 +115,9 @@ def validate(parent: Block | None, block: Block) -> bool:
     """Recompute invariants. Reject the block when any check fails.
 
     Decoding is not called. Genesis is the only block with ``parent is None``
-    and ``linking is None``.
+    and ``linking is None``. Linking continuity is Model: later layers must
+    match the parent's stored linking. That rule is not a theorem about the
+    Gauss integral.
     """
     from qpic.chain import RING_SIZES
 
@@ -166,9 +168,10 @@ def _braiding_ok(block: Block) -> bool:
 def _linking_ok(parent: Block, block: Block) -> bool:
     """Finite recomputed linking, equal to the recorded value.
 
-    When the parent is genesis, that finite value becomes the chain linking.
-    Later layers must match the parent's stored linking. ``None`` is legal
-    only on genesis, which does not call this function.
+    Model. When the parent is genesis, that finite value becomes the chain
+    linking. Later layers must match the parent's stored linking. ``None`` is
+    legal only on genesis, which does not call this function. The rule is not
+    a theorem about the Gauss integral.
     """
     if block.linking is None or (parent.linking is None and parent.index != 0):
         return False
