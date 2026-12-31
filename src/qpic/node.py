@@ -8,10 +8,16 @@ is set, a successful append rewrites that file with the canonical chain.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+import numpy as np
 
 import qpic.config as config
 from qpic.block import Block
 from qpic.chain import Chain
+
+if TYPE_CHECKING:
+    from qpic.peer import Peer
 
 
 class Node:
@@ -19,6 +25,8 @@ class Node:
 
     def __init__(self, storage_path: Path | None = None) -> None:
         self.storage_path = None if storage_path is None else Path(storage_path)
+        self.peers: list[Node] = []
+        self._peer_group: Peer | None = None
         if self.storage_path is not None and self.storage_path.is_file():
             self.chains = [Chain.load(self.storage_path)]
         else:
@@ -30,7 +38,12 @@ class Node:
         A match is the parent index plus the parent fiber ``(eta, xi1)`` the
         block was built from. Returns whether any chain grew. A set storage
         path is rewritten with the canonical chain after a successful append.
+        When that append makes the canonical chain longer, the new tip is
+        gossiped to the in-process peer group.
         """
+        if self._has_block(block):
+            return False
+        height_before = self.canonical().height
         grew = False
         tips = [(chain, chain.tip) for chain in self.chains]
         for chain, tip in tips:
@@ -48,7 +61,28 @@ class Node:
                 grew = True
         if grew and self.storage_path is not None:
             self.canonical().save(self.storage_path)
+        if grew and self.canonical().height > height_before:
+            self._gossip_tip()
         return grew
+
+    def sync(self) -> None:
+        """Run one tip exchange with the in-process peer group."""
+        group = self._peer_group
+        if group is not None:
+            group.exchange_tips()
+
+    def _gossip_tip(self) -> None:
+        group = self._peer_group
+        if group is None:
+            return
+        group.gossip_block(self.canonical().tip, origin=self)
+
+    def _has_block(self, block: Block) -> bool:
+        for chain in self.chains:
+            found = chain.block_at(block.index)
+            if found is not None and _same_block(found, block):
+                return True
+        return False
 
     def canonical(self) -> Chain:
         """Longest chain that still validates from genesis. Ties keep the earlier one."""
@@ -60,6 +94,26 @@ class Node:
             if chain.height > best.height:
                 best = chain
         return best
+
+
+def _same_block(left: Block, right: Block) -> bool:
+    if (left.index, left.parent_index, left.ring_size, left.n_points) != (
+        right.index,
+        right.parent_index,
+        right.ring_size,
+        right.n_points,
+    ):
+        return False
+    if abs(left.eta - right.eta) > 1e-9 or abs(left.xi1 - right.xi1) > 1e-9:
+        return False
+    if len(left.shards) != len(right.shards):
+        return False
+    for left_shard, right_shard in zip(left.shards, right.shards):
+        if not np.allclose(left_shard.as_array(), right_shard.as_array(), atol=1e-9):
+            return False
+    return np.allclose(left.inner, right.inner, atol=1e-9) and np.allclose(
+        left.outer, right.outer, atol=1e-9
+    )
 
 
 def _built_from(parent: Block, block: Block) -> bool:

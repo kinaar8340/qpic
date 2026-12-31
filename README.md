@@ -6,8 +6,9 @@ Primary sources: [`flux_hopf_lib`](https://github.com/qga-lab/flux_hopf_lib) 0.3
 
 ## Status
 Reference prototype (commit `ffee4af`).  
-`python -m pytest -q` — 26 passed.
+`python -m pytest -q` — 29 passed.
 Persistent storage (JSON) of validated chains.
+In-process peer gossip (no sockets).
 
 ## Invariants (recomputed)
 - Radial differential: pic formula (outer √3, inner 1, normalize). Norm must be 1.0000.
@@ -19,8 +20,8 @@ Payload uses `flux_hopf_lib.quaternion.encode_shard` (same codec re-exported by 
 
 ## Layout
 ```
-src/qpic/   invariants, encode, block, chain, node, claims, config, storage
-tests/      cone, broken shell, winding, linking, shard, forks, JSON load/save
+src/qpic/   invariants, encode, block, chain, node, peer, claims, config, storage
+tests/      cone, broken shell, winding, linking, shard, forks, JSON load/save, gossip
 ```
 
 ## Install & test
@@ -30,9 +31,8 @@ python -m pytest -q
 ```
 
 ## Roadmap
-1. Minimal peer protocol (block gossip + tip exchange).
-2. Optional OAM-style payload path (still outside consensus).
-3. Rust invariant checker (pin against `flux_hopf_lib` fixtures).
-4. Claim audit against `qga` spine (no promotion of Models).
+1. Optional OAM-style payload path (still outside consensus).
+2. Rust invariant checker (pin against `flux_hopf_lib` fixtures).
+3. Claim audit against `qga` spine (no promotion of Models).
 
 Geometry and arithmetic stay theorems. Dynamics stay models.
