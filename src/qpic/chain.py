@@ -6,12 +6,13 @@ chain grows by appending one ring at a time. It does not import the torch module
 
 Model: the genesis fiber is ``(GENESIS_ETA, GENESIS_XI1)``. Those coordinates
 are a prototype choice, not a theorem. Each child steps ``xi1`` by
-``CHILD_XI1_STEP / ring_size``.
+``config.FIBER_STEP / ring_size``.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
@@ -86,3 +87,25 @@ class Chain:
             return False
         self.blocks.append(block)
         return True
+
+    def is_valid(self) -> bool:
+        """True when every layer recomputes cleanly from genesis."""
+        if not self.blocks or not validate(None, self.blocks[0]):
+            return False
+        for parent, block in zip(self.blocks, self.blocks[1:]):
+            if not validate(parent, block):
+                return False
+        return True
+
+    def save(self, path: Path) -> None:
+        """Write this chain as JSON. See ``qpic.storage.save``."""
+        from qpic.storage import save as save_chain
+
+        save_chain(self, path)
+
+    @classmethod
+    def load(cls, path: Path) -> Chain:
+        """Load a chain that re-validates from genesis. See ``qpic.storage.load``."""
+        from qpic.storage import load as load_chain
+
+        return load_chain(path)

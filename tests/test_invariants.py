@@ -61,3 +61,23 @@ def test_sampled_fiber_braiding_is_inside_the_window():
 def test_self_linking_is_finite():
     curve = fiber_curve(0.5, 0.0, 64)
     assert math.isfinite(linking_with_prior(curve, curve))
+
+
+def test_claim_labels_stay_in_place():
+    from pathlib import Path
+
+    import qpic.claims as claims
+    import qpic.config as config
+
+    assert claims.THEOREM == "theorem"
+    assert claims.MODEL == "model"
+    assert claims.HYPOTHESIS == "hypothesis"
+    assert claims.SOFTWARE_FACT == "software_fact"
+    claim_text = Path(claims.__file__).read_text(encoding="utf-8")
+    assert "config.BRAIDING_WINDOW" in claim_text
+    assert "config.FIBER_STEP" in claim_text
+    assert "Model" in claim_text
+    config_text = Path(config.__file__).read_text(encoding="utf-8")
+    assert "Model" in config_text
+    assert "BRAIDING_WINDOW" in config_text
+    assert "FIBER_STEP" in config_text

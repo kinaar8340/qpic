@@ -9,12 +9,13 @@ from flux_hopf_lib.hopf.invariants import wg_from_base
 from qpic.block import propose, validate
 from qpic.chain import RING_SIZES, Chain
 from qpic.invariants import (
+    braiding_phase,
     fiber_curve,
     geometric_winding,
     linking_with_prior,
     radial_ok,
-    shell_norm,
     shell_differential,
+    shell_norm,
 )
 
 
@@ -74,6 +75,26 @@ def test_discontinuous_winding_is_rejected():
     chain = Chain.genesis()
     block = propose(chain, b"twist")
     block.twist_rate = 1.0
+    assert chain.append(block) is False
+    assert chain.height == 1
+
+
+def test_nondefault_braiding_window_is_rejected(monkeypatch: pytest.MonkeyPatch):
+    chain = Chain.genesis()
+    block = propose(chain, b"window")
+    phase = braiding_phase(fiber_curve(block.eta, block.xi1, block.n_points))
+    monkeypatch.setattr("qpic.config.BRAIDING_WINDOW", (phase + 0.2, phase + 0.4))
+    assert validate(chain.tip, block) is False
+    assert chain.append(block) is False
+    assert chain.height == 1
+
+
+def test_nondefault_fiber_step_is_rejected(monkeypatch: pytest.MonkeyPatch):
+    chain = Chain.genesis()
+    block = propose(chain, b"step!!")
+    assert validate(chain.tip, block)
+    monkeypatch.setattr("qpic.config.FIBER_STEP", 1.0)
+    assert validate(chain.tip, block) is False
     assert chain.append(block) is False
     assert chain.height == 1
 

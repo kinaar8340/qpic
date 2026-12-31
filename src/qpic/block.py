@@ -18,7 +18,8 @@ from flux_hopf_lib.constants import DEFAULT_MAX_DEPTH, DEFAULT_TWIST_RATE
 from flux_hopf_lib.hopf.invariants import wg_from_base
 from flux_hopf_lib.quaternion import Quaternion
 
-from qpic.claims import CHILD_XI1_STEP, GENESIS_ETA, GENESIS_XI1
+import qpic.config as config
+from qpic.claims import GENESIS_ETA, GENESIS_XI1
 from qpic.encode import encode_payload
 from qpic.invariants import (
     braiding_ok,
@@ -62,11 +63,11 @@ class Block:
 
 
 def child_fiber_base(parent_eta: float, parent_xi1: float, ring_size: int) -> tuple[float, float]:
-    """Model. Child base is ``(parent.eta, parent.xi1 + 2π / ring_size)``.
+    """Model. Child base is ``(parent.eta, parent.xi1 + FIBER_STEP / ring_size)``.
 
-    ``GENESIS_ETA``, ``GENESIS_XI1``, and ``CHILD_XI1_STEP`` name the same choice.
+    ``GENESIS_ETA``, ``GENESIS_XI1``, and ``config.FIBER_STEP`` name that choice.
     """
-    return (float(parent_eta), float(parent_xi1) + CHILD_XI1_STEP / float(ring_size))
+    return (float(parent_eta), float(parent_xi1) + config.FIBER_STEP / float(ring_size))
 
 
 def propose(chain: Chain, payload: bytes) -> Block:

@@ -17,17 +17,15 @@ Hypothesis
     Nodes recompute one shared number. This package does not claim physics forces it.
 
 Model
-    The braiding window (see ``invariants.BRAIDING_WINDOW``).
-    The full ``[0, 1)`` interval is a temporary prototype choice, not a
-    topological constraint from pic.
-    The genesis fiber base and the child fiber step below.
+    ``config.BRAIDING_WINDOW``. The full ``[0, 1)`` interval is a temporary
+    prototype choice, not a topological constraint from pic.
+    ``config.FIBER_STEP``. A child steps xi1 by that value over ring size.
+    The genesis fiber base below.
     Keeping the genesis winding parameters, and fork choice by longest chain.
     Flux composition is not implemented here.
 """
 
 from __future__ import annotations
-
-import math
 
 THEOREM = "theorem"
 MODEL = "model"
@@ -37,6 +35,3 @@ SOFTWARE_FACT = "software_fact"
 # Model. Closed zero-point fiber base for genesis. Not a theorem.
 GENESIS_ETA = 0.5
 GENESIS_XI1 = 0.0
-
-# Model. A child steps xi1 by CHILD_XI1_STEP / ring_size. Not a theorem.
-CHILD_XI1_STEP = 2.0 * math.pi

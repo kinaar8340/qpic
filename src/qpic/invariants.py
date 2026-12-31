@@ -21,6 +21,8 @@ from flux_hopf_lib.hopf.fibration import linking_number_pair, sample_fiber
 from flux_hopf_lib.hopf.invariants import wg_from_base
 from flux_hopf_lib.quaternion import q_conj, q_mult, q_normalize
 
+import qpic.config as config
+
 Array = NDArray[np.floating]
 
 # Theorem: inscribed radius 1, circumscribed radius √3.
@@ -35,10 +37,6 @@ _SHELL_ABS_TOL = 5e-5
 
 # Software fact shared with winding continuity.
 _WINDING_ABS_TOL = 1e-9
-
-# Model. The full [0, 1) interval is a temporary prototype choice, not a
-# topological constraint from pic.
-BRAIDING_WINDOW = (0.0, 1.0)
 
 
 def shell_differential(
@@ -142,13 +140,14 @@ def braiding_phase(curve_xyz: Array) -> float:
 
 
 def braiding_ok(phase: float) -> bool:
-    """True when ``phase`` is finite and inside ``BRAIDING_WINDOW``.
+    """True when ``phase`` is finite and inside ``config.BRAIDING_WINDOW``.
 
-    Model. See the comment on ``BRAIDING_WINDOW``.
+    Model. The default ``[0, 1)`` interval is a temporary prototype choice,
+    not a topological constraint from pic.
     """
     if not math.isfinite(phase):
         return False
-    lo, hi = BRAIDING_WINDOW
+    lo, hi = config.BRAIDING_WINDOW
     return lo <= phase < hi
 
 
